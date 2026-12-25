@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Défi entre amis · Tippy Fox</title>
+  <style>
+    body{margin:0;min-height:100svh;display:grid;place-items:center;background:#fff0d3;color:#193e4c;font:18px/1.5 system-ui,sans-serif}
+    main{max-width:26rem;margin:1.2rem;padding:2rem;text-align:center;border-radius:20px;background:#fffaf0;box-shadow:0 6px 25px #68360412}
+    h1{font-size:1.65rem;line-height:1.2}b{color:#965238;letter-spacing:.08em}p{margin:1.5rem 0}
+    a{display:inline-block;background:#456b54;color:white;text-decoration:none;padding:.9em 1.5em;border-radius:14px;font-weight:bold}
+    [hidden]{display:none}
+  </style>
+</head>
+<body>
+  <main>
+    <b>TIPPY FOX</b>
+    <h1>Un ami te défie !</h1>
+    <p>Ouvre le jeu pour voir le pseudo et la difficulté avant d’accepter. Si tu viens d’installer Tippy Fox, rouvre ce lien.</p>
+    <a hidden>Ouvrir Tippy Fox</a>
+  </main>
+  <script>
+    const en = !navigator.language.toLowerCase().startsWith('fr');
+    const title = document.querySelector('h1'), note = document.querySelector('p'), button = document.querySelector('a');
+    if (en) {
+      document.documentElement.lang = 'en';
+      document.title = 'Friend challenge · Tippy Fox';
+      title.textContent = 'A friend challenged you!';
+      note.textContent = 'Open the game to see their nickname and difficulty before accepting. If you just installed Tippy Fox, open this link again.';
+      button.textContent = 'Open Tippy Fox';
+    }
+    const token = location.hash.slice(1);
+    if (/^[0-9a-f]{32}$/.test(token)) {
+      button.href = 'tippyfox://friend/' + token;
+      button.hidden = false;
+    } else {
+      title.textContent = en ? 'Incomplete invitation' : 'Invitation incomplète';
+      note.textContent = en ? 'Ask your friend for a new link.' : 'Demande un nouveau lien à ton ami.';
+    }
+  </script>
+</body>
+</html>
