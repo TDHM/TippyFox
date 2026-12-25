@@ -34,6 +34,11 @@
     if (/^[0-9a-f]{32}$/.test(token)) {
       button.href = 'tippyfox://friend/' + token;
       button.hidden = false;
+      // Messages opens this page on iPhone. Safari may ask for confirmation or require a tap.
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent) && window.top === window.self &&
+          document.visibilityState === 'visible') {
+        window.location.assign(button.href);
+      }
     } else {
       title.textContent = en ? 'Incomplete invitation' : 'Invitation incomplète';
       note.textContent = en ? 'Ask your friend for a new link.' : 'Demande un nouveau lien à ton ami.';
